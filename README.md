@@ -1,8 +1,17 @@
+# Zippto Night Owl | Delivery intelligence
+
+## Submission links
+
+| Deliverable | Link |
+| :--- | :--- |
+| Live Dashboard | [Open Dashboard](https://manojbari007-zippto-night-owl-dashboard-app-we4g1a.streamlit.app/) |
+| GitHub Repository | [View Repository](https://github.com/manojbari007/zippto-night-owl-dashboard) |
+| Business Report | [View Report](https://github.com/manojbari007/zippto-night-owl-dashboard/blob/main/outputs/Zippto_Night_Owl_Final_Report.pdf) |
+| SQL Queries | [View SQL](https://github.com/manojbari007/zippto-night-owl-dashboard/blob/main/answers.sql) |
+
 # Start here
 
 See [START_HERE.md](START_HERE.md) for the redesigned dashboard and exact Windows launch commands. Install requirements-report.txt only to regenerate the PDF.
-
-# Zippto Night Owl | Delivery intelligence
 
 A reproducible analysis of the India AI Open Round 2 Zippto v1.1 dataset. Decision: do not expand the blanket free-delivery policy; test targeted, financially disciplined night operations.
 
