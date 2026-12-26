@@ -10,39 +10,88 @@ from scipy import stats
 
 ROOT = Path(__file__).resolve().parent
 st.set_page_config(page_title="Zippto | Night Owl",page_icon="🌙",layout="wide")
-LIME='#C5F879'; LAV='#A796F7'; TEAL='#56CFCA'; RED='#FF8C85'; INK='#E9EBF6'; MUTED='#A2A9C0'; GRID='#273044'; PANEL='#131B2D'
-st.markdown("""<style>
-.stApp {background:radial-gradient(ellipse at top right,#242044 0%,#0D1020 38%,#0D1020 100%);color:#E9EBF6}
-[data-testid="stHeader"] {background:transparent;height:0}
-[data-testid="stToolbar"] {display:none}
-.block-container {max-width:1600px;padding:1.25rem 1.6rem 2rem}
-h1,h2,h3 {color:#F4F5FB;letter-spacing:-.025em}
-[data-testid="stVerticalBlockBorderWrapper"] {border-color:#273044;background:#131B2D;border-radius:14px}
-[data-testid="stSelectbox"] label {font-size:.82rem;color:#AAB3CA}
-[data-testid="stSelectbox"] [data-baseweb="select"]>div {background:#171F32;border-color:#364157;border-radius:8px}
-[data-testid="stRadio"] label {font-size:.88rem}
-[data-testid="stRadio"] [role="radiogroup"] {gap:.6rem;flex-wrap:wrap}
-.brand {display:flex;align-items:center;gap:10px;margin:.3rem 0 .8rem}
-.brand-icon {display:flex;align-items:center;justify-content:center;background:#C5F879;color:#111827;border-radius:12px;width:39px;height:39px;font-size:22px}
-.brand-name {font-size:1.6rem;letter-spacing:-.055em;font-weight:800;color:#F7F8FC}
-.brand-sub {border-left:1px solid #3B4359;padding-left:12px;color:#AEB5CF;font-size:1rem;white-space:nowrap}
-.date {padding:10px 14px;background:#191F36;border:1px solid #3A4160;border-radius:12px;text-align:center;font-size:.85rem;color:#E9EBF6;margin-top:.15rem}
-.heading {margin:8px 0 4px;font-size:1.65rem;line-height:1.2;font-weight:750}
-.subheading {color:#A2A9C0;font-size:.86rem;margin-bottom:10px}
-.kpi {min-height:104px;padding:15px 13px;background:#151D30;border:1px solid #242E44;border-radius:15px;box-sizing:border-box;cursor:pointer;user-select:none;transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease,box-shadow .18s ease}
-.kpi.primary,.kpi:hover,.kpi:focus-visible {background:linear-gradient(120deg,#D2FC8A,#A7E967);border-color:#C5F879;color:#102321;box-shadow:0 8px 22px rgba(197,248,121,.2);transform:translateY(-2px)}
-.kpi-label {font-size:.85rem;color:#AAB3CA;display:flex;align-items:center;gap:8px;white-space:normal;font-weight:600;transition:color .18s ease}
-.kpi.primary .kpi-label,.kpi:hover .kpi-label,.kpi:focus-visible .kpi-label {color:#253B24}
-.kpi:focus-visible {outline:2px solid #F4F5FB;outline-offset:2px}
-[data-testid="stHorizontalBlock"]:has(.kpi:hover) .kpi.primary:not(:hover) {background:#151D30;border-color:#242E44;color:#E9EBF6;box-shadow:none;transform:none}
-[data-testid="stHorizontalBlock"]:has(.kpi:hover) .kpi.primary:not(:hover) .kpi-label {color:#AAB3CA}
-.kpi-value {font-size:clamp(1.2rem,2.0vw,1.85rem);font-weight:750;letter-spacing:-.04em;white-space:nowrap;text-align:center;margin-top:10px}
-.panel-title {font-size:1.06rem;font-weight:700;border-left:3px solid #C5F879;padding-left:9px;margin:.15rem 0 .45rem}
-.panel-note {font-size:.79rem;color:#A2A9C0}
-.insight {background:#262341;border:1px solid #39345A;border-radius:12px;padding:16px;line-height:1.55;color:#E9EBF6}
-.footer {color:#919AB2;border-top:1px solid #262E42;padding-top:12px;font-size:.78rem;margin-top:15px}
-@media(max-width:1000px){.block-container{padding:1rem .9rem}.kpi-value{font-size:1.35rem}}
-@media(max-width:700px){.brand-sub{font-size:.9rem}.kpi{min-height:90px}.kpi-value{font-size:1.5rem}.block-container{padding:.75rem}}
+def _native_theme_type():
+    try:
+        return getattr(st.context.theme,'type',None) or 'dark'
+    except Exception:
+        return 'dark'
+
+native_theme=_native_theme_type()
+if 'light_mode' not in st.session_state:
+    st.session_state['light_mode']=(native_theme=='light')
+is_light=bool(st.session_state['light_mode'])
+mismatch_filter=('[data-testid="stDataFrame"]{filter:invert(0.92) hue-rotate(180deg);border-radius:10px;overflow:hidden}' if is_light!=(native_theme=='light') else '')
+
+if is_light:
+    LIME='#4D7C0F'; LIME_ON='#FFFFFF'; LAV='#6D28D9'; TEAL='#0F766E'; RED='#DC2626'
+    INK='#111827'; MUTED='#475569'; GRID='#E2E8F0'; PANEL='#FFFFFF'
+    ZERO='#94A3B8'; HLINE='#64748B'; TIP_BG='#FFFFFF'; TIP_INK='#0F172A'
+    APP_BG='radial-gradient(ellipse at top right,#EAE6FD 0%,#F5F7FC 44%,#F5F7FC 100%)'
+    HEADING='#0F172A'; SUB_TEXT='#475569'; LABEL_TEXT='#334155'; FOOTER_TEXT='#64748B'
+    CARD_BORDER='#DCE3EF'; CTRL_BG='#FFFFFF'; CTRL_BORDER='#CBD5E1'; DIVIDER='#CBD5E1'
+    KPI_BG='#FFFFFF'; KPI_BORDER='#DCE3EF'; KPI_LABEL='#475569'
+    KPI_ACTIVE_BG='linear-gradient(120deg,#D2FC8A,#A7E967)'; KPI_ACTIVE_BORDER='#84CC16'
+    KPI_ACTIVE_INK='#102321'; KPI_ACTIVE_LABEL='#253B24'; KPI_SHADOW='0 8px 20px rgba(77,124,15,.18)'
+    KPI_FOCUS='#0F172A'; BRAND_ICON_BG='#C5F879'; BRAND_ICON_INK='#111827'; PANEL_ACCENT='#4D7C0F'
+    INSIGHT_BG='#F1EEFE'; INSIGHT_BORDER='#D6CCF9'; CODE_BG='#F1F5F9'; CODE_INK='#0F172A'
+else:
+    LIME='#C5F879'; LIME_ON='#102321'; LAV='#A796F7'; TEAL='#56CFCA'; RED='#FF8C85'
+    INK='#E9EBF6'; MUTED='#A2A9C0'; GRID='#273044'; PANEL='#131B2D'
+    ZERO='#52607C'; HLINE='#6A7894'; TIP_BG='#202942'; TIP_INK='#E9EBF6'
+    APP_BG='radial-gradient(ellipse at top right,#242044 0%,#0D1020 38%,#0D1020 100%)'
+    HEADING='#F4F5FB'; SUB_TEXT='#AEB5CF'; LABEL_TEXT='#AAB3CA'; FOOTER_TEXT='#919AB2'
+    CARD_BORDER='#273044'; CTRL_BG='#171F32'; CTRL_BORDER='#364157'; DIVIDER='#3B4359'
+    KPI_BG='#151D30'; KPI_BORDER='#242E44'; KPI_LABEL='#AAB3CA'
+    KPI_ACTIVE_BG='linear-gradient(120deg,#D2FC8A,#A7E967)'; KPI_ACTIVE_BORDER='#C5F879'
+    KPI_ACTIVE_INK='#102321'; KPI_ACTIVE_LABEL='#253B24'; KPI_SHADOW='0 8px 22px rgba(197,248,121,.2)'
+    KPI_FOCUS='#F4F5FB'; BRAND_ICON_BG='#C5F879'; BRAND_ICON_INK='#111827'; PANEL_ACCENT='#C5F879'
+    INSIGHT_BG='#262341'; INSIGHT_BORDER='#39345A'; CODE_BG='#171F32'; CODE_INK='#E9EBF6'
+
+st.markdown(f"""<style>
+.stApp {{background:{APP_BG};color:{INK}}}
+[data-testid="stHeader"] {{background:transparent;height:0}}
+[data-testid="stToolbar"] {{display:none}}
+.block-container {{max-width:1600px;padding:1.25rem 1.6rem 2rem}}
+h1,h2,h3 {{color:{HEADING};letter-spacing:-.025em}}
+[data-testid="stMarkdownContainer"],[data-testid="stMarkdownContainer"] p,[data-testid="stMarkdownContainer"] li,[data-testid="stWidgetLabel"] p,[data-testid="stToggle"] label,[data-testid="stTabs"] button {{color:{INK}}}
+[data-testid="stCaptionContainer"],[data-testid="stCaptionContainer"] p {{color:{MUTED}}}
+[data-testid="stVerticalBlockBorderWrapper"] {{border-color:{CARD_BORDER};background:{PANEL};border-radius:14px}}
+[data-testid="stSelectbox"] label,[data-testid="stTextInput"] label {{font-size:.82rem;color:{LABEL_TEXT}}}
+[data-testid="stSelectbox"] [data-baseweb="select"]>div,[data-testid="stTextInput"] input {{background:{CTRL_BG};border-color:{CTRL_BORDER};color:{INK};border-radius:8px}}
+[data-testid="stSelectbox"] [data-baseweb="select"] * {{color:{INK}}}
+[data-baseweb="popover"],[data-baseweb="menu"],[role="listbox"],[role="option"] {{background:{PANEL}!important;color:{INK}!important;border-color:{CTRL_BORDER}!important}}
+[role="option"]:hover,[role="option"][aria-selected="true"] {{background:{INSIGHT_BG}!important;color:{INK}!important}}
+[data-testid="stRadio"] label {{font-size:.88rem;color:{INK}}}
+[data-testid="stRadio"] [role="radiogroup"] {{gap:.6rem;flex-wrap:wrap}}
+[data-testid="stExpander"] {{border-color:{CARD_BORDER};background:{PANEL};border-radius:12px}}
+[data-testid="stExpander"] summary,[data-testid="stExpander"] summary span {{color:{INK}}}
+[data-testid="stCode"] pre,[data-testid="stCode"] code {{background:{CODE_BG}!important;color:{CODE_INK}!important}}
+[data-testid="stJson"] {{background:{CODE_BG};border:1px solid {CARD_BORDER};border-radius:10px;padding:8px}}
+[data-testid="stDownloadButton"] button {{background:{CTRL_BG};color:{INK};border-color:{CTRL_BORDER}}}
+[data-testid="stDownloadButton"] button:hover {{border-color:{PANEL_ACCENT};color:{PANEL_ACCENT}}}
+[data-testid="stTabs"] [aria-selected="true"] {{color:{PANEL_ACCENT};border-bottom-color:{PANEL_ACCENT}}}
+{mismatch_filter}
+.brand {{display:flex;align-items:center;gap:10px;margin:.3rem 0 .8rem}}
+.brand-icon {{display:flex;align-items:center;justify-content:center;background:{BRAND_ICON_BG};color:{BRAND_ICON_INK};border-radius:12px;width:39px;height:39px;font-size:22px}}
+.brand-name {{font-size:1.6rem;letter-spacing:-.055em;font-weight:800;color:{HEADING}}}
+.brand-sub {{border-left:1px solid {DIVIDER};padding-left:12px;color:{SUB_TEXT};font-size:1rem;white-space:nowrap}}
+.date {{padding:8px 12px;background:{CTRL_BG};border:1px solid {CTRL_BORDER};border-radius:12px;text-align:center;font-size:.82rem;color:{INK};white-space:nowrap}}
+.heading {{margin:8px 0 4px;font-size:1.65rem;line-height:1.2;font-weight:750;color:{HEADING}}}
+.subheading {{color:{MUTED};font-size:.86rem;margin-bottom:10px}}
+.kpi {{min-height:104px;padding:15px 13px;background:{KPI_BG};border:1px solid {KPI_BORDER};color:{INK};border-radius:15px;box-sizing:border-box;cursor:pointer;user-select:none;transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease,box-shadow .18s ease}}
+.kpi.primary,.kpi:hover,.kpi:focus-visible {{background:{KPI_ACTIVE_BG};border-color:{KPI_ACTIVE_BORDER};color:{KPI_ACTIVE_INK};box-shadow:{KPI_SHADOW};transform:translateY(-2px)}}
+.kpi-label {{font-size:.85rem;color:{KPI_LABEL};display:flex;align-items:center;gap:8px;white-space:normal;font-weight:600;transition:color .18s ease}}
+.kpi.primary .kpi-label,.kpi:hover .kpi-label,.kpi:focus-visible .kpi-label {{color:{KPI_ACTIVE_LABEL}}}
+.kpi:focus-visible {{outline:2px solid {KPI_FOCUS};outline-offset:2px}}
+[data-testid="stHorizontalBlock"]:has(.kpi:hover) .kpi.primary:not(:hover) {{background:{KPI_BG};border-color:{KPI_BORDER};color:{INK};box-shadow:none;transform:none}}
+[data-testid="stHorizontalBlock"]:has(.kpi:hover) .kpi.primary:not(:hover) .kpi-label {{color:{KPI_LABEL}}}
+.kpi-value {{font-size:clamp(1.2rem,2.0vw,1.85rem);font-weight:750;letter-spacing:-.04em;white-space:nowrap;text-align:center;margin-top:10px}}
+.panel-title {{font-size:1.06rem;font-weight:700;color:{HEADING};border-left:3px solid {PANEL_ACCENT};padding-left:9px;margin:.15rem 0 .45rem}}
+.panel-note {{font-size:.79rem;color:{MUTED}}}
+.insight {{background:{INSIGHT_BG};border:1px solid {INSIGHT_BORDER};border-radius:12px;padding:16px;line-height:1.55;color:{INK}}}
+.footer {{color:{FOOTER_TEXT};border-top:1px solid {CARD_BORDER};padding-top:12px;font-size:.78rem;margin-top:15px}}
+@media(max-width:1000px){{.block-container{{padding:1rem .9rem}}.kpi-value{{font-size:1.35rem}}}}
+@media(max-width:700px){{.brand-sub{{font-size:.9rem}}.kpi{{min-height:90px}}.kpi-value{{font-size:1.5rem}}.block-container{{padding:.75rem}}}}
 </style>""",unsafe_allow_html=True)
 
 @st.cache_data
@@ -139,9 +188,9 @@ def title(t,note=None):
 def draw(fig,height=280,alt=None,key=None,**kwargs):
     legend=kwargs.pop('legend',dict(orientation='h',y=1.08,x=0,font=dict(size=11)))
     margin=kwargs.pop('margin',dict(l=12,r=20,t=22,b=16))
-    fig.update_layout(height=height,paper_bgcolor=PANEL,plot_bgcolor=PANEL,font=dict(color=MUTED,size=12,family='Arial'),margin=margin,legend=legend,hoverlabel=dict(bgcolor='#202942',font_color=INK),**kwargs)
+    fig.update_layout(height=height,paper_bgcolor=PANEL,plot_bgcolor=PANEL,font=dict(color=MUTED,size=12,family='Arial'),margin=margin,legend=legend,hoverlabel=dict(bgcolor=TIP_BG,font_color=TIP_INK,bordercolor=CARD_BORDER),**kwargs)
     fig.update_xaxes(showgrid=False,zeroline=False,automargin=True)
-    fig.update_yaxes(gridcolor=GRID,zerolinecolor='#52607C',automargin=True)
+    fig.update_yaxes(gridcolor=GRID,zerolinecolor=ZERO,automargin=True)
     st.plotly_chart(fig,width='stretch',config={'displayModeBar':False,'responsive':True},alt=alt,key=key)
 def repeat(x):
     c=x.groupby('customer_id').size()
@@ -197,8 +246,8 @@ def render_q_chart(q_num,prefix,height=None):
         day_pct=[g.loc['Day',c]/g[c].sum()*100 for c in cols]
         night_pct=[g.loc['Night',c]/g[c].sum()*100 for c in cols]
         fig=go.Figure()
-        fig.add_bar(y=labels,x=day_pct,name='Day (04:00–23:59)',orientation='h',marker_color=LAV,text=[f'{v:.1f}%' for v in day_pct],textposition='inside',insidetextanchor='middle',hovertemplate='%{y} · Day<br>%{x:.2f}%<extra></extra>')
-        fig.add_bar(y=labels,x=night_pct,name='Night (00:00–03:59)',orientation='h',marker_color=LIME,text=[f'{v:.1f}%' for v in night_pct],textposition='inside',insidetextanchor='middle',hovertemplate='%{y} · Night<br>%{x:.2f}%<extra></extra>')
+        fig.add_bar(y=labels,x=day_pct,name='Day (04:00–23:59)',orientation='h',marker_color=LAV,text=[f'{v:.1f}%' for v in day_pct],textposition='inside',insidetextanchor='middle',insidetextfont=dict(color='#FFFFFF'),hovertemplate='%{y} · Day<br>%{x:.2f}%<extra></extra>')
+        fig.add_bar(y=labels,x=night_pct,name='Night (00:00–03:59)',orientation='h',marker_color=LIME,text=[f'{v:.1f}%' for v in night_pct],textposition='inside',insidetextanchor='middle',insidetextfont=dict(color=LIME_ON),hovertemplate='%{y} · Night<br>%{x:.2f}%<extra></extra>')
         fig.update_layout(barmode='stack')
         fig.update_xaxes(range=[0,100],ticksuffix='%')
         draw(fig,height=height or 245,alt='Night accounts for 16.9% of orders, 14.4% of gross GMV, and 14.3% of net revenue post-launch',key=f'{prefix}_q3')
@@ -231,7 +280,7 @@ def render_q_chart(q_num,prefix,height=None):
         fig=go.Figure()
         for per,vals,col in [(parts[0][0],parts[0][1],LAV),(parts[1][0],parts[1][1],RED)]:
             fig.add_bar(name=per,x=cats,y=vals,marker_color=col,text=[money(v) for v in vals],textposition='outside',cliponaxis=False,hovertemplate=f'{per} · %{{x}}<br>₹%{{y:.2f}} / order<extra></extra>')
-        fig.add_hline(y=0,line_color='#6A7894',line_width=1.2)
+        fig.add_hline(y=0,line_color=HLINE,line_width=1.2)
         all_vals=parts[0][1]+parts[1][1]
         fig.update_yaxes(tickprefix='₹',range=[min(all_vals)*1.28,max(all_vals)*1.22])
         draw(fig,height=height or 290,barmode='group',alt='Per-order contribution swings from +₹97.17 by Day to -₹21.52 at Night, driven by ₹58 rider cost and ₹70.23 store cost',key=f'{prefix}_q6')
@@ -292,7 +341,7 @@ def render_q_chart(q_num,prefix,height=None):
         ys=wk_df.lift_pct
         fig=go.Figure()
         fig.add_scatter(x=xs,y=ys,name='Weekly lift (%)',mode='lines+markers+text',line=dict(color=LIME,width=3),marker=dict(size=8,color=[TEAL if v>=0 else RED for v in ys]),text=[f'{v:+.2f}%' if abs(v)<1 else f'{v:+.1f}%' for v in ys],textposition='top center',cliponaxis=False,customdata=np.column_stack([wk_df.free_delivery,wk_df.control]),hovertemplate='%{x}<br>Lift: %{y:+.2f}%<br>Free: %{customdata[0]:.4f} · Control: %{customdata[1]:.4f}<extra></extra>')
-        fig.add_hline(y=0,line_color='#6A7894',line_width=1.2)
+        fig.add_hline(y=0,line_color=HLINE,line_width=1.2)
         fig.add_hline(y=overall_lift,line_dash='dash',line_color=LAV,annotation_text=f'8-wk overall: +{overall_lift:.2f}%',annotation_position='top right',annotation_font_color=LAV)
         fig.update_yaxes(ticksuffix='%',range=[min(-6,ys.min()-6),ys.max()+10])
         draw(fig,height=height or 285,alt=f'Free-delivery order lift fades from +36.57% in week 1 to -0.03% in week 8 (8-week overall +{overall_lift:.2f}%)',key=f'{prefix}_q12',showlegend=False)
@@ -319,13 +368,17 @@ def render_quality_charts():
             draw(fig,height=285,alt='Raw data hygiene issues: city aliases (102,359), UTC timestamps (102,224), normalized ID duplicates (3,702), exact duplicates (1,133), and test rows (917)',key='dq_hygiene',showlegend=False)
 
 # All panels are positioned by Streamlit's own layout engine, not fixed coordinates.
-h1,h2,h3=st.columns([1.2,1.8,1.1],vertical_alignment='center')
+h1,h2,h3=st.columns([1.15,1.75,1.5],vertical_alignment='center')
 with h1:
     st.markdown('<div class="brand"><span class="brand-icon">🦉</span><span class="brand-name">zippto</span><span class="brand-sub">Night Owl</span></div>',unsafe_allow_html=True)
 with h2:
     page=st.radio('Dashboard view',['Overview','Unit economics','Fee experiment','Report & audit'],horizontal=True,label_visibility='collapsed',key='page')
 with h3:
-    st.markdown('<div class="date">28 Sep - 22 Nov 2026 · IST</div>',unsafe_allow_html=True)
+    dcol,tcol=st.columns([1.45,0.95],vertical_alignment='center',gap='small')
+    with dcol:
+        st.markdown('<div class="date">28 Sep - 22 Nov 2026 · IST</div>',unsafe_allow_html=True)
+    with tcol:
+        st.toggle(':material/light_mode: Light mode',key='light_mode')
 
 if page in ['Overview','Unit economics']:
     heading='Delivery overview' if page=='Overview' else 'Unit economics'
@@ -462,7 +515,7 @@ elif page=='Fee experiment':
         lift_s=pd.Series(np.where(ctrl_s>0,(free_s/ctrl_s-1)*100,np.nan),index=WEEKS)
         valid=lift_s.dropna()
         fig=go.Figure(go.Scatter(x=[f'W{w-8}' for w in WEEKS],y=lift_s,name='Weekly lift (%)',mode='lines+markers+text',line=dict(color=LIME,width=3),marker=dict(size=8,color=[TEAL if (np.isfinite(v) and v>=0) else RED for v in lift_s]),text=[('—' if not np.isfinite(v) else (f'{v:+.2f}%' if abs(v)<1 else f'{v:+.1f}%')) for v in lift_s],textposition='top center',cliponaxis=False,hovertemplate='%{x}<br>Lift: %{y:+.2f}%<extra></extra>'))
-        fig.add_hline(y=0,line_color='#6A7894',line_width=1.2)
+        fig.add_hline(y=0,line_color=HLINE,line_width=1.2)
         if city=='All':
             all_lift=answers[11]['rows'][1]['lift_pct']
             fig.add_hline(y=all_lift,line_dash='dash',line_color=LAV,annotation_text=f'8-wk overall: +{all_lift:.2f}%',annotation_position='top right',annotation_font_color=LAV)
