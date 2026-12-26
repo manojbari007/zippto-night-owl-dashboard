@@ -1,0 +1,21 @@
+{
+  "raw_rows": 340249,
+  "raw_utc": 102224,
+  "raw_city_alias_rows": 102359,
+  "raw_exact_duplicate_rows": 1133,
+  "duplicates_removed": 3702,
+  "after_dedup": 336547,
+  "raw_test_rows": 917,
+  "test_rows_removed": 900,
+  "after_tests": 335647,
+  "refund_rows": 10005,
+  "cancelled_rows": 8661,
+  "delivered_rows": 316981,
+  "orphan_refunds": 0,
+  "night_orders_disabled_stores": 0,
+  "enabled_store_nights": 896,
+  "zero_order_store_nights": 0,
+  "night_fixed_cost": 2060800.0,
+  "zero_order_cost": 0.0,
+  "raw_ist": 238025
+}
